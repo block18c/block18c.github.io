@@ -2101,7 +2101,10 @@ void sc_clip(highp vec2 uv) { highp vec2 p = sc_sprite_pos(uv); if (sc_r0 && !sc
 #ifndef FANGAME_TOOLS_BORDER_LOCAL_FRAGCOORD
 #define FANGAME_TOOLS_BORDER_LOCAL_FRAGCOORD
 highp vec4 fangameToolsLocalFragCoord() {
-  return vec4(v_texCoord * u_res, 0.0, 1.0);
+  // Full-screen quad texture UV has Y flipped compared with real gl_FragCoord.
+  // Use bottom-left screen coordinates here so screen shaders behave the same
+  // before and after enabling the border.
+  return vec4(vec2(v_texCoord.x, 1.0 - v_texCoord.y) * u_res, 0.0, 1.0);
 }
 #define gl_FragCoord fangameToolsLocalFragCoord()
 #endif
